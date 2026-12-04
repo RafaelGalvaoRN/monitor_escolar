@@ -6,32 +6,9 @@ let dadosEscolares = [];
 let escolasComStatus = [];
 
 
-let escolasPendentes = [
-  {
-    nome: "Escola Estadual Guiomar Vasconcelos",
-    rede: "Estadual",
-    municipio: "Canguaretama",
-    status: "Pendente"
-  },
-  {
-    nome: "Escola Estadual Águida Sucupira",
-    rede: "Estadual",
-    municipio: "Baía Formosa",
-    status: "Pendente"
-  },
-  {
-    nome: "Escola Municipal Professor Bartolomeu Fagundes",
-    rede: "Municipal",
-    municipio: "Baía Formosa",
-    status: "Pendente"
-  },
-  {
-    nome: "Escola Municipal Jarbas Passarinho",
-    rede: "Municipal",
-    municipio: "Baía Formosa",
-    status: "Pendente"
-  }
-];
+// Escolas que ainda não enviaram o formulário dos gestores.
+// Guiomar Vasconcelos, Águida Sucupira, Bartolomeu Fagundes e Jarbas Passarinho já enviaram (atualizado em 04/12/2026).
+let escolasPendentes = [];
 
 
 
@@ -285,7 +262,7 @@ function renderizarCardsPendentes() {
         </article>
     `).join('');
 
-    lista.innerHTML = cardsHTML;
+    lista.innerHTML = cardsHTML || '<p style="color:var(--muted)">Nenhuma escola aguardando envio: todas já enviaram o formulário.</p>';
 
     console.log(`${escolasPendentes.length} cards pendentes renderizados com sucesso!`);
 }
